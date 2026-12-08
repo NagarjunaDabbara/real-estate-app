@@ -1,0 +1,12 @@
+### Create a Property
+POST http://localhost:5000/api/properties
+Content-Type: application/json
+Authorization: Bearer PASTE_YOUR_TOKEN_HERE
+
+{
+  "title": "Cozy 3-Bedroom House",
+  "description": "A beautiful home with a large backyard.",
+  "price": 350000,
+  "address": "123 Main St, Springfield",
+  "propertyType": "House"
+}
