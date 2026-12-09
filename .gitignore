@@ -1,15 +1,28 @@
 # Dependencies
 node_modules/
+frontend/node_modules/
+backend/node_modules/
 
-# Environment Variables
+# Environment Variables (NEVER PUSH THESE!)
 .env
 .env.local
+.env.development.local
+.env.test.local
+.env.production.local
 
 # Playwright Test Results & Reports
 test-results/
 playwright-report/
 blob-report/
 playwright/.cache/
+frontend/test-results/
+backend/test-results/
+frontend/playwright-report/
+backend/playwright-report/
+
+# Build Outputs
+frontend/dist/
+dist/
 
 # OS Files
 .DS_Store
