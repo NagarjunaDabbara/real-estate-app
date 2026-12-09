@@ -30,10 +30,11 @@ jobs:
         cd backend
         npm install
 
+    # Bypass the Windows npx file and run Node directly
     - name: Install Playwright Browsers
       run: |
         cd backend
-        npx playwright install --with-deps
+        node node_modules/@playwright/test/cli.js install --with-deps
 
     - name: Run Backend API Tests
       env:
@@ -41,7 +42,7 @@ jobs:
         JWT_SECRET: test_secret_key_123
       run: |
         cd backend
-        npx playwright test
+        node node_modules/@playwright/test/cli.js test
 
   test-frontend:
     name: Frontend UI Tests
@@ -79,12 +80,13 @@ jobs:
         npm run dev -- --host &
         sleep 5
 
+    # Bypass npx here too
     - name: Install Playwright Browsers
       run: |
         cd frontend
-        npx playwright install --with-deps
+        node node_modules/@playwright/test/cli.js install --with-deps
 
     - name: Run Frontend UI Tests
       run: |
         cd frontend
-        npx playwright test
+        node node_modules/@playwright/test/cli.js test
