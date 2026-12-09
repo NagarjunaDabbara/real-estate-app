@@ -15,11 +15,11 @@ export default defineConfig({
       use: { ...devices['Desktop Chrome'] },
     },
   ],
-  // THIS IS THE MAGIC:
   webServer: {
-    command: 'npm run dev',
+    // Instead of 'npm run dev', we run the Vite package directly!
+    command: 'node node_modules/vite/bin/vite.js',
     url: 'http://localhost:5173',
     reuseExistingServer: !process.env.CI,
-    timeout: 120 * 1000, // Wait up to 2 minutes for Vite to start
+    timeout: 120 * 1000, 
   },
 });
