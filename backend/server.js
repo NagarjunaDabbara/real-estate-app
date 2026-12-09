@@ -8,8 +8,11 @@ const authRoutes = require('./routes/authRoutes');
 
 const app = express();
 connectDB();
-
-app.use(cors());                       // <-- 2. USE cors BEFORE json
+  app.use(cors({
+  origin: '*',
+  methods: ['GET', 'POST', 'PUT', 'DELETE'],
+  allowedHeaders: ['Content-Type', 'Authorization']
+}));         // <-- 2. USE cors BEFORE json
 app.use(express.json());
 
 app.use('/api/properties', propertyRoutes);
