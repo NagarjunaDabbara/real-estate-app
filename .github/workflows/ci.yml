@@ -35,7 +35,6 @@ jobs:
         cd backend
         node node_modules/@playwright/test/cli.js install --with-deps
 
-    # NEW STEP: Start the server in the background!
     - name: Start Backend Server
       env:
         MONGO_URI: mongodb://localhost:27017/library_test
@@ -43,7 +42,7 @@ jobs:
       run: |
         cd backend
         node server.js &
-        sleep 5 # Give it 5 seconds to connect to MongoDB
+        sleep 5
 
     - name: Run Backend API Tests
       env:
@@ -82,12 +81,12 @@ jobs:
         node server.js &
         sleep 5
 
-    - name: Install & Start Frontend
+    # We only install the frontend dependencies now. 
+    # Playwright will start the frontend server automatically.
+    - name: Install Frontend Dependencies
       run: |
         cd frontend
         npm install
-        npm run dev -- --host &
-        sleep 5
 
     - name: Install Playwright Browsers
       run: |

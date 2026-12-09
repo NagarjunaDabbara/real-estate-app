@@ -6,7 +6,7 @@ export default defineConfig({
   fullyParallel: false,
   reporter: 'html',
   use: {
-    baseURL: 'http://localhost:5173', // Our React frontend
+    baseURL: 'http://localhost:5173',
     trace: 'on-first-retry',
   },
   projects: [
@@ -15,4 +15,11 @@ export default defineConfig({
       use: { ...devices['Desktop Chrome'] },
     },
   ],
+  // THIS IS THE MAGIC:
+  webServer: {
+    command: 'npm run dev',
+    url: 'http://localhost:5173',
+    reuseExistingServer: !process.env.CI,
+    timeout: 120 * 1000, // Wait up to 2 minutes for Vite to start
+  },
 });
